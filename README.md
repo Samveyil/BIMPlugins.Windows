@@ -48,6 +48,9 @@ Long lines wrap. The button or Ctrl+C copies every line; Enter and Esc close it.
 ## Revit Server
 
 Reads the server structure from `%AppData%\BIMPlugins\RevitServer.xml`. Returns `null` on cancel.
+The refresh button of the windows reads the structure again from the servers, with a progress bar and a cancel button;
+a window for one version reads that version alone. "Refresh from the server" in the menu of a version, server, project
+or folder of the tree reads that one alone. With no file yet, the window says so and offers the refresh.
 
 ```C#
 using BIMPlugins.Windows.RevitServer;
@@ -61,6 +64,28 @@ RevitServerFile file = RSN.SelectFile("2023");
 // file.Name    OLP_R23_NVD11_BASE.rvt
 // file.Path    RSN://srv4/Новая дорога 11/00_КООРД/OLP_R23_NVD11_BASE.rvt
 // file.Version 2023
+```
+
+The structure is read through the Revit Server REST API from the servers of `RSN.ini` of each installed version
+of Revit Server, as the "Open" dialog of Revit shows them. Other servers can be given for some versions:
+
+```C#
+RSN.Servers = new Dictionary<string, string[]> { ["2024"] = ["srv4", "extrevit3"] }; // instead of RSN.ini for 2024
+```
+
+`RSN.WriteStructureAsync` refreshes the file without a window. A server or folder that could not be read keeps what the file had,
+and the file stays as it was if the reading is cancelled.
+
+```C#
+var progress = new RevitServerProgress(); // ServersListed of ServerCount, then ProjectsRead of ProjectsFound
+
+RevitServerStructure structure = await RSN.WriteStructureAsync("2023", progress: progress, cancellation: cancellation);
+await RSN.WriteStructureAsync();                                       // every version
+await RSN.WriteStructureAsync("2023", "srv4");                         // one server
+await RSN.WriteStructureAsync("2023", "srv4", "Новая дорога 11/00_КООРД"); // one project or folder
+
+// structure.ServerCount 3
+// structure.Errors      Revit 2023, srv4, |Project|Folder: the server did not answer
 ```
 
 ## Converters

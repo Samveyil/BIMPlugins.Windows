@@ -22,6 +22,7 @@
             <converters:EscapeUnderscoreConverter x:Key="EscapeUnderscoreConverter" />
             <materialDesign:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
             <materialDesign:BooleanToVisibilityConverter x:Key="InvertBooleanToVisibilityConverter" TrueValue="Collapsed" FalseValue="Visible" />
+            <materialDesign:NullableToVisibilityConverter x:Key="NullableToVisibilityConverter"/>
         </ResourceDictionary>
     </Window.Resources>
 
@@ -30,6 +31,7 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto" />
                 <ColumnDefinition />
+                <ColumnDefinition Width="auto" />
                 <ColumnDefinition Width="auto" />
             </Grid.ColumnDefinitions>
 
@@ -46,61 +48,105 @@
                     <TextBlock Text="{x:Static localization:Resources.RegexInfo}" TextWrapping="Wrap" FontSize="14"/>
                 </materialDesign:PackIcon.ToolTip>
             </materialDesign:PackIcon>
+            <Button Grid.Column="3" Width="25" Height="25" Padding="0" Margin="0 0 5 0" Command="{Binding RefreshCommand}">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+                        <Setter Property="ToolTip" Value="{x:Static localization:Resources.Refresh}"/>
+                        <Setter Property="Content">
+                            <Setter.Value>
+                                <materialDesign:PackIcon Kind="Refresh" Width="22" Height="22" Foreground="Black"/>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsReading}" Value="True">
+                                <Setter Property="ToolTip" Value="{x:Static localization:Resources.Cancel}"/>
+                                <Setter Property="Content">
+                                    <Setter.Value>
+                                        <materialDesign:PackIcon Kind="Close" Width="22" Height="22" Foreground="Black"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
         </Grid>
 
-        <Button Panel.ZIndex="1" Width="25" Height="25" Padding="0" Margin="5 0 22 -35" Command="{Binding ResetAllExpandedCommand}"
+        <Button Panel.ZIndex="1" Width="25" Height="25" Padding="0" Margin="5 0 22 -35" IsEnabled="{Binding IsIdle}" Command="{Binding ResetAllExpandedCommand}"
                 CommandParameter="{Binding ServerItems}" HorizontalAlignment="Right" Style="{StaticResource MaterialDesignFlatButton}"
                 ToolTip="{x:Static localization:Resources.Collapse}">
             <materialDesign:PackIcon Kind="ArrowCollapse" Width="25" Height="25" Foreground="Black"/>
         </Button>
         <controls:ListFrame Margin="5">
-            <TreeView Panel.ZIndex="0" ItemsSource="{Binding ServerItems, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="580" MaxHeight="580"
-                      VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling" Margin="0" Padding="0" 
-                      ScrollViewer.VerticalScrollBarVisibility="Visible">
-                <i:Interaction.Triggers>
-                    <i:EventTrigger EventName="SelectedItemChanged">
-                        <i:InvokeCommandAction Command="{Binding TreeItemClickedCommand}"
-                                               CommandParameter="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=TreeView}}"/>
-                    </i:EventTrigger>
-                </i:Interaction.Triggers>
-
-                <TreeView.Resources>
-                    <Style TargetType="TreeViewItem" BasedOn="{StaticResource MaterialDesignTreeViewItem}">
-                        <Setter Property="Padding" Value="0"/>
-                        <Setter Property="Margin" Value="0"/>
-
-                        <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
-                    </Style>
-
-                    <HierarchicalDataTemplate DataType="{x:Type classes:FolderItem}" ItemsSource="{Binding Items}">
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="/BIMPlugins.Windows;component/Resources/server.png" Height="18" Width="18" Margin="0 2"
-                                   Visibility="{Binding IsServer, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                            <materialDesign:PackIcon Height="20" Width="20" VerticalAlignment="Center" Kind="FolderOutline"
-                                                     Visibility="{Binding IsServer, Converter={StaticResource InvertBooleanToVisibilityConverter}}" />
-
-                            <Label Content="{Binding Name, Converter={StaticResource EscapeUnderscoreConverter}}" Height="23" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </HierarchicalDataTemplate>
-
-                    <HierarchicalDataTemplate DataType="{x:Type classes:FileItem}">
-                        <StackPanel Orientation="Horizontal">
-                            <Image Source="/BIMPlugins.Windows;component/Resources/revit_file_open.ico" />
-                            <Label Height="23" Content="{Binding Name, Converter={StaticResource EscapeUnderscoreConverter}}">
-                                <Label.ContextMenu>
+            <Grid>
+                <TreeView Panel.ZIndex="0" ItemsSource="{Binding ServerItems, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Height="580" MaxHeight="580"
+                          VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling" Margin="0" Padding="0" 
+                          ScrollViewer.VerticalScrollBarVisibility="Visible">
+                    <i:Interaction.Triggers>
+                        <i:EventTrigger EventName="SelectedItemChanged">
+                            <i:InvokeCommandAction Command="{Binding TreeItemClickedCommand}"
+                                                   CommandParameter="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=TreeView}}"/>
+                        </i:EventTrigger>
+                    </i:Interaction.Triggers>
+    
+                    <TreeView.Resources>
+                        <Style TargetType="TreeViewItem" BasedOn="{StaticResource MaterialDesignTreeViewItem}">
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0"/>
+    
+                            <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
+                        </Style>
+    
+                        <HierarchicalDataTemplate DataType="{x:Type classes:FolderItem}" ItemsSource="{Binding Items}">
+                            <StackPanel Orientation="Horizontal" Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=TreeView}}">
+                                <!-- The menu is outside the tree: it finds the window's view model through the Tag of the item it opens on. -->
+                                <StackPanel.ContextMenu>
                                     <ContextMenu materialDesign:MenuAssist.MenuItemsPresenterMargin="0">
-                                        <MenuItem Header="{x:Static localization:Resources.Copy}" Icon="{materialDesign:PackIcon Kind=ContentCopy}"
-                                                  Command="{Binding CopyPathCommand}"/>
+                                        <MenuItem Header="{x:Static localization:Resources.RefreshItem}" Icon="{materialDesign:PackIcon Kind=Refresh}"
+                                                  IsEnabled="{Binding PlacementTarget.Tag.IsIdle, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                  Command="{Binding PlacementTarget.Tag.RefreshItemCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                  CommandParameter="{Binding}"/>
                                     </ContextMenu>
-                                </Label.ContextMenu>
-                            </Label>
-                        </StackPanel>
-                    </HierarchicalDataTemplate>
-                </TreeView.Resources>
-            </TreeView>
+                                </StackPanel.ContextMenu>
+                                <Image Source="/BIMPlugins.Windows;component/Resources/server.png" Height="18" Width="18" Margin="0 2"
+                                       Visibility="{Binding IsServer, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                <materialDesign:PackIcon Height="20" Width="20" VerticalAlignment="Center" Kind="FolderOutline"
+                                                         Visibility="{Binding IsServer, Converter={StaticResource InvertBooleanToVisibilityConverter}}" />
+    
+                                <Label Content="{Binding Name, Converter={StaticResource EscapeUnderscoreConverter}}" Height="23" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </HierarchicalDataTemplate>
+    
+                        <HierarchicalDataTemplate DataType="{x:Type classes:FileItem}">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/BIMPlugins.Windows;component/Resources/revit_file_open.ico" />
+                                <Label Height="23" Content="{Binding Name, Converter={StaticResource EscapeUnderscoreConverter}}">
+                                    <Label.ContextMenu>
+                                        <ContextMenu materialDesign:MenuAssist.MenuItemsPresenterMargin="0">
+                                            <MenuItem Header="{x:Static localization:Resources.Copy}" Icon="{materialDesign:PackIcon Kind=ContentCopy}"
+                                                      Command="{Binding CopyPathCommand}"/>
+                                        </ContextMenu>
+                                    </Label.ContextMenu>
+                                </Label>
+                            </StackPanel>
+                        </HierarchicalDataTemplate>
+                    </TreeView.Resources>
+                </TreeView>
+
+                <TextBlock Text="{Binding StructureMessage}" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="30 0" Opacity="0.7"
+                           Visibility="{Binding StructureMessage, Converter={StaticResource NullableToVisibilityConverter}}"/>
+
+                <Grid Background="#E6FFFFFF" Visibility="{Binding IsReading, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <StackPanel VerticalAlignment="Center" Margin="40 0">
+                        <ProgressBar Height="4" IsIndeterminate="{Binding IsProgressIndeterminate}"
+                                     Maximum="{Binding ProgressMaximum, Mode=OneWay}" Value="{Binding ProgressValue, Mode=OneWay}"/>
+                        <TextBlock Text="{Binding ProgressText}" HorizontalAlignment="Center" Margin="0 8 0 0" Opacity="0.7"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
         </controls:ListFrame>
 
-        <Button Style="{StaticResource MaterialDesignPaperButton}" Content="{x:Static localization:Resources.Done}" Margin="5" Height="25" Padding="0"
+        <Button Style="{StaticResource MaterialDesignPaperButton}" Content="{x:Static localization:Resources.Done}" Margin="5" Height="25" Padding="0" IsEnabled="{Binding IsIdle}"
                 Command="{Binding RunCommand}"/>
     </StackPanel>
 </Window>

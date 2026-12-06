@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] / 2026-12-06
+### Features
+- The Revit Server windows refresh the structure from the servers: a refresh button, a progress bar and a cancel button
+  in the window, the projects chosen and the folders open stay so. A window for one version reads that version alone,
+  and "Refresh from the server" in the menu of a version, server, project or folder of the tree reads that one alone.
+- With no structure file, or a broken one, the window opens empty with the reason and the refresh button instead of
+  a message and no window.
+- `RSN.WriteStructureAsync` refreshes the structure file without a window: the projects, folders and models of every
+  version, one version, one server or one folder through the Revit Server REST API, all the servers at once,
+  with `RevitServerProgress` for a progress bar; the rest of the file stays as it was.
+  A server without a single project or model is left out, a server or folder that could not be read keeps what the file had,
+  and the file stays as it was if the reading is cancelled.
+- `RSN.GetServers` gives the servers of `RSN.ini` of each installed version of Revit Server; `RSN.Servers` replaces
+  them for some versions.
+
 ## [3.0.1] / 2026-11-26
 ### Changed
 - `MessageDialog` is wider, as the task dialogs of Revit: at least 380 px, and the text wraps at 460 px instead of 340 px.

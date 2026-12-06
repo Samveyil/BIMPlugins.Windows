@@ -223,4 +223,49 @@ Examples:
   <data name="Retry" xml:space="preserve">
     <value>Retry</value>
   </data>
+  <data name="FoldersTooDeep" xml:space="preserve">
+    <value>folders nested too deep</value>
+  </data>
+  <data name="ServerNotAnswered" xml:space="preserve">
+    <value>the server did not answer</value>
+  </data>
+  <data name="NoServers" xml:space="preserve">
+    <value>No Revit Server found: no RSN.ini in %ProgramData%\Autodesk\Revit Server &lt;version&gt;\Config.</value>
+  </data>
+  <data name="NoVersionServers" xml:space="preserve">
+    <value>No Revit {0} servers: no RSN.ini in %ProgramData%\Autodesk\Revit Server {0}\Config.</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Read the projects from the servers again</value>
+  </data>
+  <data name="RefreshHint" xml:space="preserve">
+    <value>Press the refresh button to read the projects from the servers.</value>
+  </data>
+  <data name="RefreshTitle" xml:space="preserve">
+    <value>Revit Server structure</value>
+  </data>
+  <data name="ReadingProjectLists" xml:space="preserve">
+    <value>Lists of projects: servers {0} of {1}</value>
+  </data>
+  <data name="ReadingProjects" xml:space="preserve">
+    <value>Projects {0} of {1}, models {2}</value>
+  </data>
+  <data name="StructureNotRefreshed" xml:space="preserve">
+    <value>The structure is not refreshed: {0}</value>
+  </data>
+  <data name="StructureRefreshedWithErrors" xml:space="preserve">
+    <value>The structure is refreshed, servers: {0}. Not read:</value>
+  </data>
+  <data name="FolderNotInStructure" xml:space="preserve">
+    <value>The folder {0} of the server {1} is not in the structure file: refresh the server.</value>
+  </data>
+  <data name="RefreshItem" xml:space="preserve">
+    <value>Refresh from the server</value>
+  </data>
+  <data name="ReadingFolderList" xml:space="preserve">
+    <value>List of folders</value>
+  </data>
+  <data name="ReadingFolders" xml:space="preserve">
+    <value>Folders {0} of {1}, models {2}</value>
+  </data>
 </root>

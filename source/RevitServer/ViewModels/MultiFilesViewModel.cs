@@ -1,5 +1,6 @@
 ﻿using BIMPlugins.Windows.Mvvm;
 using BIMPlugins.Windows.RevitServer.Classes;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
@@ -13,15 +14,39 @@ namespace BIMPlugins.Windows.RevitServer.ViewModels
         private ICommand _removeProjectCommand;
         private ICommand _runCommand;
 
+        /// <param name="revitVersion">The Revit version, such as "2023", to show its servers alone; null for every version.</param>
         public MultiFilesViewModel(string revitVersion) : base(revitVersion)
         {
         }
 
-        public MultiFilesViewModel() : base()
+        // Set before the base constructor shows the structure.
+        public ObservableCollection<FileItem> Projects { get; } = [];
+
+        // The projects chosen before the refresh are chosen in the new tree too; those gone from the servers are dropped.
+        protected override void OnStructureLoaded()
         {
+            if (Projects.Count == 0)
+                return;
+
+            var files = GetFiles(ServerItems.SourceCollection)
+                .GroupBy(f => f.FilePath)
+                .ToDictionary(g => g.Key, g => g.First());
+
+            var chosen = Projects.Select(p => p.FilePath).ToList();
+            Projects.Clear();
+
+            foreach (var path in chosen)
+            {
+                if (!files.TryGetValue(path, out var file))
+                    continue;
+
+                file.IsSelected = true;
+                Projects.Add(file);
+            }
         }
 
-        public ObservableCollection<FileItem> Projects { get; } = [];
+        private static IEnumerable<FileItem> GetFiles(System.Collections.IEnumerable items) =>
+            items.Cast<FileItem>().SelectMany(i => i is FolderItem folder ? GetFiles(folder.Items.SourceCollection) : [i]);
 
         public ICommand FolderCheckedCommand => _folderCheckedCommand ??= new RelayCommand<FolderItem>(FolderChecked);
         public ICommand ProjectCheckedCommand => _projectCheckedCommand ??= new RelayCommand<FileItem>(ProjectChecked);

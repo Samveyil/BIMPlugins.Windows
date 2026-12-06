@@ -223,4 +223,49 @@
   <data name="Retry" xml:space="preserve">
     <value>Повторить</value>
   </data>
+  <data name="FoldersTooDeep" xml:space="preserve">
+    <value>слишком глубокая вложенность папок</value>
+  </data>
+  <data name="ServerNotAnswered" xml:space="preserve">
+    <value>сервер не ответил</value>
+  </data>
+  <data name="NoServers" xml:space="preserve">
+    <value>Не найдено ни одного Revit Server: нет RSN.ini в %ProgramData%\Autodesk\Revit Server &lt;версия&gt;\Config.</value>
+  </data>
+  <data name="NoVersionServers" xml:space="preserve">
+    <value>Не найдены серверы Revit {0}: нет RSN.ini в %ProgramData%\Autodesk\Revit Server {0}\Config.</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Заново прочитать проекты с серверов</value>
+  </data>
+  <data name="RefreshHint" xml:space="preserve">
+    <value>Нажмите кнопку обновления, чтобы прочитать проекты с серверов.</value>
+  </data>
+  <data name="RefreshTitle" xml:space="preserve">
+    <value>Структура Revit Server</value>
+  </data>
+  <data name="ReadingProjectLists" xml:space="preserve">
+    <value>Списки проектов: серверов {0} из {1}</value>
+  </data>
+  <data name="ReadingProjects" xml:space="preserve">
+    <value>Проектов {0} из {1}, моделей {2}</value>
+  </data>
+  <data name="StructureNotRefreshed" xml:space="preserve">
+    <value>Структура не обновлена: {0}</value>
+  </data>
+  <data name="StructureRefreshedWithErrors" xml:space="preserve">
+    <value>Структура обновлена, серверов: {0}. Не прочитаны:</value>
+  </data>
+  <data name="FolderNotInStructure" xml:space="preserve">
+    <value>Папки {0} сервера {1} нет в файле структуры: обновите сервер.</value>
+  </data>
+  <data name="RefreshItem" xml:space="preserve">
+    <value>Обновить с сервера</value>
+  </data>
+  <data name="ReadingFolderList" xml:space="preserve">
+    <value>Список папок</value>
+  </data>
+  <data name="ReadingFolders" xml:space="preserve">
+    <value>Папок {0} из {1}, моделей {2}</value>
+  </data>
 </root>

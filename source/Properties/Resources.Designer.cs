@@ -170,6 +170,141 @@ namespace BIMPlugins.Windows.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на No Revit Server found: no RSN.ini in %ProgramData%\Autodesk\Revit Server &lt;version&gt;\Config..
+        /// </summary>
+        public static string NoServers {
+            get {
+                return ResourceManager.GetString("NoServers", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на No Revit {0} servers: no RSN.ini in %ProgramData%\Autodesk\Revit Server {0}\Config..
+        /// </summary>
+        public static string NoVersionServers {
+            get {
+                return ResourceManager.GetString("NoVersionServers", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Read the projects from the servers again.
+        /// </summary>
+        public static string Refresh {
+            get {
+                return ResourceManager.GetString("Refresh", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Press the refresh button to read the projects from the servers..
+        /// </summary>
+        public static string RefreshHint {
+            get {
+                return ResourceManager.GetString("RefreshHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Revit Server structure.
+        /// </summary>
+        public static string RefreshTitle {
+            get {
+                return ResourceManager.GetString("RefreshTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Lists of projects: servers {0} of {1}.
+        /// </summary>
+        public static string ReadingProjectLists {
+            get {
+                return ResourceManager.GetString("ReadingProjectLists", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Projects {0} of {1}, models {2}.
+        /// </summary>
+        public static string ReadingProjects {
+            get {
+                return ResourceManager.GetString("ReadingProjects", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на The structure is not refreshed: {0}.
+        /// </summary>
+        public static string StructureNotRefreshed {
+            get {
+                return ResourceManager.GetString("StructureNotRefreshed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на The structure is refreshed, servers: {0}. Not read:.
+        /// </summary>
+        public static string StructureRefreshedWithErrors {
+            get {
+                return ResourceManager.GetString("StructureRefreshedWithErrors", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на The folder {0} of the server {1} is not in the structure file: refresh the server..
+        /// </summary>
+        public static string FolderNotInStructure {
+            get {
+                return ResourceManager.GetString("FolderNotInStructure", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Refresh from the server.
+        /// </summary>
+        public static string RefreshItem {
+            get {
+                return ResourceManager.GetString("RefreshItem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на List of folders.
+        /// </summary>
+        public static string ReadingFolderList {
+            get {
+                return ResourceManager.GetString("ReadingFolderList", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на Folders {0} of {1}, models {2}.
+        /// </summary>
+        public static string ReadingFolders {
+            get {
+                return ResourceManager.GetString("ReadingFolders", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на folders nested too deep.
+        /// </summary>
+        public static string FoldersTooDeep {
+            get {
+                return ResourceManager.GetString("FoldersTooDeep", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на the server did not answer.
+        /// </summary>
+        public static string ServerNotAnswered {
+            get {
+                return ResourceManager.GetString("ServerNotAnswered", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Cannot read the Revit Server structure file: {0}.
         /// </summary>
         public static string StructureFileInvalid {
