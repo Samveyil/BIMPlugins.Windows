@@ -1,5 +1,6 @@
 using BIMPlugins.Windows.Properties;
 using BIMPlugins.Windows.RevitServer.Classes;
+using BIMPlugins.Windows.RevitServer.Services;
 using BIMPlugins.Windows.RevitServer.ViewModels;
 using BIMPlugins.Windows.RevitServer.Windows;
 using System;

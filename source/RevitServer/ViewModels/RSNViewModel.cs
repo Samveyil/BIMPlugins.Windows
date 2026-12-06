@@ -1,6 +1,6 @@
-﻿using BIMPlugins.Windows.Properties;
+﻿using BIMPlugins.Windows.Mvvm;
+using BIMPlugins.Windows.Properties;
 using BIMPlugins.Windows.RevitServer.Classes;
-using BIMPlugins.Windows.Mvvm;
 using System;
 using System.Collections;
 using System.Collections.Generic;

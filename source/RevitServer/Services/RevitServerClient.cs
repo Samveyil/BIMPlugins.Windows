@@ -3,7 +3,6 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net;
 using System.Net.Http;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
@@ -12,7 +11,7 @@ using System.Threading.Tasks;
 using System.Xml;
 using System.Xml.Linq;
 
-namespace BIMPlugins.Windows.RevitServer.Classes
+namespace BIMPlugins.Windows.RevitServer.Services
 {
     /// <summary>
     /// Reads the folders and models of Revit Server through its REST API, as the "Open" dialog of Revit does,
@@ -70,7 +69,7 @@ namespace BIMPlugins.Windows.RevitServer.Classes
 #if NETFRAMEWORK
             // .NET Framework keeps two connections to a computer unless told otherwise; each version on it has its own requests.
             var versions = _serverVersions.AddOrUpdate(server, 1, (_, count) => count + 1);
-            ServicePointManager.FindServicePoint(new Uri($"http://{server}/")).ConnectionLimit = RequestsPerServer * versions;
+            System.Net.ServicePointManager.FindServicePoint(new Uri($"http://{server}/")).ConnectionLimit = RequestsPerServer * versions;
 #endif
 
             var errors = new List<RevitServerError>();
